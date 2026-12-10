@@ -1,3 +1,5 @@
+> **Retired (2026-12-10).** This benchmark is no longer used or maintained, and the repository is archived. Its run logs and results stay readable here. Iris evaluation work continues in [equalify-iris](https://github.com/EqualifyEverything/equalify-iris) (#659, #667).
+
 # equalify-iris-bench
 
 A benchmark harness for [Iris](https://github.com/EqualifyEverything/equalify-iris). Give it a
