@@ -11,10 +11,12 @@
 // The configuration below is a deliberate port of the deployment's
 // `src/pipeline/lint.ts`, not an independent opinion about what to check. If it
 // drifts, this harness stops measuring Iris and starts measuring a different
-// linter — so the four decisions that make Iris's config unusual are reproduced
+// linter — so the five decisions that make Iris's config unusual are reproduced
 // exactly, and each is annotated with why Iris made it:
 //
 //   * The WCAG tag filter, verbatim.
+//   * `heading-order`, `landmark-no-duplicate-main` and `landmark-main-is-top-level`
+//     ON BY NAME, as Iris does.
 //   * `color-contrast` off — the output is content-only with no styling, and
 //     contrast cannot be assessed without rendering.
 //   * `duplicate-id` and `duplicate-id-active` ON BY NAME. The tag filter excludes
@@ -55,6 +57,12 @@ export async function runAxe(html) {
         "color-contrast": { enabled: false },
         "duplicate-id": { enabled: true },
         "duplicate-id-active": { enabled: true },
+        // Iris enables these three by name too (src/pipeline/lint.ts). heading-order is
+        // a best-practice rule outside the tag filter; the two landmark rules catch a
+        // second or nested <main>, which page-by-page assembly can produce.
+        "heading-order": { enabled: true },
+        "landmark-no-duplicate-main": { enabled: true },
+        "landmark-main-is-top-level": { enabled: true },
       },
     });
     const promoted = results.incomplete.filter((v) => v.id === "duplicate-id-aria");
